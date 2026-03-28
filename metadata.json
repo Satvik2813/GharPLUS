@@ -1,0 +1,9 @@
+{
+  "name": "GharPlus",
+  "description": "AI-powered Family Kitchen OS for meal planning, budgeting, and smart grocery ordering.",
+  "requestFramePermissions": [
+    "geolocation",
+    "microphone",
+    "camera"
+  ]
+}

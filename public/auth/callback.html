@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Authenticating...</title>
+</head>
+<body>
+  <script>
+    const authData = { 
+      type: 'OAUTH_AUTH_SUCCESS', 
+      url: window.location.href 
+    };
+    
+    // Try to use postMessage first
+    if (window.opener) {
+      window.opener.postMessage(authData, '*');
+      window.close();
+    } else {
+      // Fallback: use localStorage to communicate with the main window
+      localStorage.setItem('oauth_auth_success', JSON.stringify({
+        ...authData,
+        timestamp: Date.now()
+      }));
+      
+      // Give the main window a moment to process the storage event, then close
+      setTimeout(() => {
+        window.close();
+        // If it still didn't close (e.g., blocked by browser), redirect
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 1000);
+      }, 500);
+    }
+  </script>
+  <p>Authentication successful. This window should close automatically.</p>
+</body>
+</html>
